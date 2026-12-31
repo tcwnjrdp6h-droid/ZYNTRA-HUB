@@ -229,5 +229,53 @@ body{overflow-x:hidden}
 })();
 </script>
 
+
+<script>
+(function(){
+ const form=document.getElementById('idea-form');
+ if(!form)return;
+ form.addEventListener('submit',function(){
+  setTimeout(function(){
+   const out=document.getElementById('idea-output');
+   if(!out)return;
+   const type=document.getElementById('idea-type').value;
+   const goal=document.getElementById('idea-goal').value;
+   const tips={
+    'Small business':'Test one simple offer with a small group of local customers before expanding.',
+    'Online store':'Start with a focused collection, clear product details, and a simple order process.',
+    'Personal brand':'Choose three topics you can speak about consistently and share useful examples of your work.',
+    'Digital product':'Define one clear outcome, then build the smallest useful version people can test.',
+    'Community project':'Find five people who share the need and agree on one achievable first activity.',
+    'Other idea':'Break the idea into one small experiment you can complete and test quickly.'
+   };
+   const goals={
+    'Get my first customers':'Show one clear offer to 10 relevant people and record who asks for details.',
+    'Launch a website':'Prepare your main message, offer, trust signals, and one clear contact action.',
+    'Grow sales':'Find where enquiries come from and test one improvement to your offer.',
+    'Build an audience':'Publish helpful content for one defined audience consistently and invite replies.',
+    'Organize and validate my idea':'List your assumptions, interview five potential users, and test the riskiest assumption first.'
+   };
+   const base=out.textContent;
+   const plan=base+'\n\nRECOMMENDATION FOR '+type.toUpperCase()+'\n'+(tips[type]||tips['Other idea'])+'\n\nFOCUS FOR YOUR GOAL\n'+(goals[goal]||goals['Organize and validate my idea']);
+   out.textContent=plan;
+   const actions=document.createElement('div');
+   actions.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px';
+   const button=document.createElement('button');
+   button.type='button';button.textContent='Copy my plan';
+   button.style.cssText='background:transparent;border:1px solid #9b6cff;color:#d9c7ff;border-radius:8px;padding:10px 16px;font:600 13px DM Sans;cursor:pointer';
+   const status=document.createElement('span');
+   status.style.cssText='font-size:12px;color:#aaa';
+   status.setAttribute('aria-live','polite');
+   button.addEventListener('click',async function(){
+    try{await navigator.clipboard.writeText(plan);status.textContent='Copied! Paste it into Notes or a message.';}
+    catch(e){status.textContent='Select the plan text and copy it manually.';}
+   });
+   actions.append(button,status);
+   out.append(actions);
+  },0);
+ });
+})();
+</script>
+
 </body>
 </html>

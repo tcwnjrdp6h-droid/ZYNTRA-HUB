@@ -1,0 +1,19 @@
+{
+  "name": "ZYNTRA HUB",
+  "short_name": "ZYNTRA",
+  "description": "An AI-powered digital ecosystem connecting people, businesses, and opportunities worldwide.",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08080c",
+  "theme_color": "#08080c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -67,6 +67,20 @@ body{overflow-x:hidden}
 .btn,.card{will-change:transform}
 @media(prefers-reduced-motion:reduce){#zyntra-intro *, .hero:after,.hero-content{animation:none!important;transition:none!important}}
 
+
+/* ZYNTRA Studio MVP */
+.studio{background:radial-gradient(ellipse at 50% 0%,rgba(126,77,201,.16),transparent 60%),#0b0b12;border-top:1px solid #262431;border-bottom:1px solid #262431}
+.studio-wrap{max-width:760px;margin:auto;background:#12121b;border:1px solid #373044;border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 20px 70px #0008}
+.studio-form{display:grid;gap:16px}
+.studio-form label{display:grid;gap:7px;color:#d8d5e2;font-size:14px;font-weight:600}
+.studio-form input,.studio-form select,.studio-form textarea{width:100%;background:#090910;color:#fff;border:1px solid #393448;border-radius:9px;padding:13px;font:inherit;outline:none}
+.studio-form input:focus,.studio-form select:focus,.studio-form textarea:focus{border-color:#a879ff;box-shadow:0 0 0 3px #9b6cff22}
+.studio-form textarea{min-height:95px;resize:vertical}
+.studio-output{display:none;margin-top:24px;padding:22px;border:1px solid #7654a8;border-radius:12px;background:#0b0a12;white-space:pre-wrap;color:#ddd;font-size:14px}
+.studio-output.show{display:block}
+.studio-output h3{color:#c7a8ff;margin-bottom:12px;font-family:'Space Grotesk'}
+.studio-note{color:#9695a5;font-size:12px;margin-top:13px}
+
 </style>
 </head>
 <body>
@@ -79,7 +93,7 @@ body{overflow-x:hidden}
 </div>
 <nav>
 <div class="logo">ZYNTRA<span>.</span></div>
-<div><a href="#vision">Vision</a><a href="#ecosystem">Ecosystem</a><a href="#about">About</a></div>
+<div><a href="#vision">Vision</a><a href="#ecosystem">Ecosystem</a><a href="#studio">AI Studio</a><a href="#about">About</a></div>
 </nav>
 
 <header class="hero">
@@ -111,6 +125,37 @@ body{overflow-x:hidden}
 <div class="card"><div class="symbol">↗</div><h3>Business Growth</h3><p>Connecting businesses with new opportunities and global markets.</p></div>
 <div class="card"><div class="symbol">∞</div><h3>Future Labs</h3><p>Exploring bold ideas and emerging technologies for tomorrow.</p></div>
 </div>
+</section>
+
+
+<section class="section studio" id="studio">
+  <div class="section-head">
+    <div class="eyebrow">ZYNTRA AI STUDIO · FIRST TOOL</div>
+    <h2>Turn your idea into a plan.</h2>
+    <p>Create a practical starter brief for your business or project — free, right here.</p>
+  </div>
+  <div class="studio-wrap">
+    <form class="studio-form" id="idea-form">
+      <label>What are you building?
+        <input id="idea-name" required maxlength="70" placeholder="e.g. A mobile coffee shop">
+      </label>
+      <label>What type of project is it?
+        <select id="idea-type"><option>Small business</option><option>Online store</option><option>Personal brand</option><option>Digital product</option><option>Community project</option><option>Other idea</option></select>
+      </label>
+      <label>Who do you want to reach?
+        <input id="idea-audience" required maxlength="100" placeholder="e.g. Students and young professionals">
+      </label>
+      <label>What is your main goal?
+        <select id="idea-goal"><option>Get my first customers</option><option>Launch a website</option><option>Grow sales</option><option>Build an audience</option><option>Organize and validate my idea</option></select>
+      </label>
+      <label>Anything else we should know? <span style="color:#999;font-weight:400">(optional)</span>
+        <textarea id="idea-details" maxlength="500" placeholder="Your location, budget, skills, or special requirements..."></textarea>
+      </label>
+      <button class="btn" type="submit" style="border:0;cursor:pointer;font:700 15px 'DM Sans'">Generate my starter plan ↗</button>
+    </form>
+    <div class="studio-output" id="idea-output" aria-live="polite"></div>
+    <p class="studio-note">Free early-access tool. Your answers are processed in this page and are not sent to a server. This first version creates a structured starter brief; it does not call an AI model.</p>
+  </div>
 </section>
 
 <section class="vision" id="about">
@@ -151,5 +196,38 @@ body{overflow-x:hidden}
  intro.addEventListener('click',dismiss);
 })();
 </script>
+
+<script>
+(function(){
+ const form=document.getElementById('idea-form');
+ if(!form)return;
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('idea-name').value.trim();
+  const type=document.getElementById('idea-type').value;
+  const audience=document.getElementById('idea-audience').value.trim();
+  const goal=document.getElementById('idea-goal').value;
+  const details=document.getElementById('idea-details').value.trim();
+  const text=
+'ZYNTRA HUB — STARTER PROJECT BRIEF\\n\\n'+
+'PROJECT: '+name+'\\nTYPE: '+type+'\\nTARGET AUDIENCE: '+audience+'\\nMAIN GOAL: '+goal+'\\n'+
+(details?'NOTES: '+details+'\\n':'')+
+'\\nYOUR FIRST 5 STEPS\\n'+
+'1. Describe the problem this project solves in one clear sentence.\\n'+
+'2. Speak with 5 people in your target audience and write down their biggest needs.\\n'+
+'3. Create one simple offer or prototype that addresses the strongest need.\\n'+
+'4. Share it with a small test audience and ask for specific feedback.\\n'+
+'5. Track responses and improve the offer before spending money.\\n\\n'+
+'KEY QUESTIONS\\n• What makes this idea meaningfully different?\\n• What is the smallest version you can test for free?\\n• How will you know people genuinely want it?\\n\\n'+
+'NEXT MILESTONE\\nGet feedback from 5 potential users before investing in tools, inventory, or advertising.\\n\\n'+
+'Generated by ZYNTRA HUB AI Studio — early-access planning template.';
+  const out=document.getElementById('idea-output');
+  out.textContent=text;
+  out.classList.add('show');
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+})();
+</script>
+
 </body>
 </html>

@@ -45,8 +45,6 @@ footer{padding:35px 25px;text-align:center;color:#858392;font-size:13px}
 footer strong{color:#c8b1ff}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:12px;font-size:12px}}
 @media(max-width:520px){nav{padding:0 18px}.logo{font-size:20px}nav a{margin-left:10px}.hero{min-height:570px}.grid{grid-template-columns:1fr}.section{padding:70px 20px}.section-head h2,.vision h2{font-size:31px}}
-
-/* ZYNTRA HUB motion upgrade */
 body{overflow-x:hidden}
 #zyntra-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#07070b;transition:opacity .85s ease,visibility .85s ease}
 #zyntra-intro.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
@@ -66,9 +64,6 @@ body{overflow-x:hidden}
 .card:hover:before{opacity:1}
 .btn,.card{will-change:transform}
 @media(prefers-reduced-motion:reduce){#zyntra-intro *, .hero:after,.hero-content{animation:none!important;transition:none!important}}
-
-
-/* ZYNTRA Studio MVP */
 .studio{background:radial-gradient(ellipse at 50% 0%,rgba(126,77,201,.16),transparent 60%),#0b0b12;border-top:1px solid #262431;border-bottom:1px solid #262431}
 .studio-wrap{max-width:760px;margin:auto;background:#12121b;border:1px solid #373044;border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 20px 70px #0008}
 .studio-form{display:grid;gap:16px}
@@ -80,9 +75,6 @@ body{overflow-x:hidden}
 .studio-output.show{display:block}
 .studio-output h3{color:#c7a8ff;margin-bottom:12px;font-family:'Space Grotesk'}
 .studio-note{color:#9695a5;font-size:12px;margin-top:13px}
-
-
-/* ZYNTRA project request */
 .request-section{background:radial-gradient(ellipse at 50% 0%,rgba(126,77,201,.13),transparent 58%),#09090f;border-top:1px solid #262431}
 .request-wrap{max-width:820px;margin:auto;background:linear-gradient(145deg,#15141e,#0e0d14);border:1px solid #393044;border-radius:18px;padding:clamp(22px,5vw,40px);box-shadow:0 24px 80px #0008}
 .request-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -97,9 +89,7 @@ body{overflow-x:hidden}
 .request-output.show{display:block}
 .request-disclaimer{margin-top:15px;color:#a5a1b2;font-size:12px}
 @media(max-width:560px){.request-grid{grid-template-columns:1fr}.request-form .full{grid-column:auto}nav a{font-size:11px}}
-
 </style>
-
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -108,304 +98,22 @@ body{overflow-x:hidden}
 <meta name="apple-mobile-web-app-title" content="zyntra">
 </head>
 <body>
-<div id="zyntra-intro" aria-label="ZYNTRA HUB cinematic introduction">
-  <div style="text-align:center;padding:24px">
-    <div class="intro-logo">ZYNTRA</div>
-    <div class="intro-line"></div>
-    <div class="intro-caption">A world of possibilities</div>
-  </div>
-</div>
-<nav>
-<div class="logo">ZYNTRA<span>.</span></div>
-<div><a href="#vision">Vision</a><a href="#ecosystem">Ecosystem</a><a href="#studio">AI Studio</a><a href="#request">Request</a></div>
-</nav>
-
-<header class="hero">
-<div class="hero-content">
-<div class="eyebrow">The Future Starts Here</div>
-<h1>Ideas into <span>impact.</span></h1>
-<p>An AI-powered digital ecosystem bringing innovative services, smart solutions, and technology together in one platform. Connecting people, businesses, and opportunities worldwide.</p>
-<a class="btn" href="#request">Start a project ↗</a>
-</div>
-</header>
-
-<section class="vision" id="vision">
-<div class="section">
-<div class="eyebrow">Our Vision</div>
-<h2>One ecosystem. Endless possibilities.</h2>
-<p>We believe technology should create opportunities, simplify everyday life, and bring the world closer together. ZYNTRA HUB is building a connected digital future where ideas become meaningful solutions.</p>
-</div>
-</section>
-
-<section class="section" id="ecosystem">
-<div class="section-head">
-<div class="eyebrow">What We Build</div>
-<h2>The ZYNTRA Ecosystem</h2>
-<p>Four pillars. One connected vision.</p>
-</div>
-<div class="grid">
-<div class="card"><div class="symbol">✧</div><h3>AI & Automation</h3><p>Smarter tools and intelligent solutions designed to make work simpler.</p></div>
-<div class="card"><div class="symbol">◇</div><h3>Digital Experiences</h3><p>Modern digital products and experiences built around people.</p></div>
-<div class="card"><div class="symbol">↗</div><h3>Business Growth</h3><p>Connecting businesses with new opportunities and global markets.</p></div>
-<div class="card"><div class="symbol">∞</div><h3>Future Labs</h3><p>Exploring bold ideas and emerging technologies for tomorrow.</p></div>
-</div>
-</section>
-
-
-<section class="section studio" id="studio">
-  <div class="section-head">
-    <div class="eyebrow">ZYNTRA AI STUDIO · FIRST TOOL</div>
-    <h2>Turn your idea into a plan.</h2>
-    <p>Create a practical starter brief for your business or project — free, right here.</p>
-  </div>
-  <div class="studio-wrap">
-    <form class="studio-form" id="idea-form">
-      <label>What are you building?
-        <input id="idea-name" required maxlength="70" placeholder="e.g. A mobile coffee shop">
-      </label>
-      <label>What type of project is it?
-        <select id="idea-type"><option>Small business</option><option>Online store</option><option>Personal brand</option><option>Digital product</option><option>Community project</option><option>Other idea</option></select>
-      </label>
-      <label>Who do you want to reach?
-        <input id="idea-audience" required maxlength="100" placeholder="e.g. Students and young professionals">
-      </label>
-      <label>What is your main goal?
-        <select id="idea-goal"><option>Get my first customers</option><option>Launch a website</option><option>Grow sales</option><option>Build an audience</option><option>Organize and validate my idea</option></select>
-      </label>
-      <label>Anything else we should know? <span style="color:#999;font-weight:400">(optional)</span>
-        <textarea id="idea-details" maxlength="500" placeholder="Your location, budget, skills, or special requirements..."></textarea>
-      </label>
-      <button class="btn" type="submit" style="border:0;cursor:pointer;font:700 15px 'DM Sans'">Generate my starter plan ↗</button>
-    </form>
-    <div class="studio-output" id="idea-output" aria-live="polite"></div>
-    <p class="studio-note">Free early-access tool. Your answers are processed in this page and are not sent to a server. This first version creates a structured starter brief; it does not call an AI model.</p>
-  </div>
-</section>
-
-
-<section class="section request-section" id="request">
-  <div class="section-head">
-    <div class="eyebrow">LET'S BUILD SOMETHING</div>
-    <h2>Tell us about your project.</h2>
-    <p>Share the essentials. ZYNTRA will prepare a clear project brief you can copy or share.</p>
-  </div>
-  <div class="request-wrap">
-    <form class="request-form" id="request-form">
-      <div class="request-grid">
-        <label>Project or business name
-          <input id="req-name" maxlength="80" required placeholder="e.g. AYA Dental Clinic">
-        </label>
-        <label>What do you need?
-          <select id="req-type">
-            <option>Business website</option><option>Online store</option><option>Landing page</option><option>Branding and digital identity</option><option>AI or automation solution</option><option>Other project</option>
-          </select>
-        </label>
-        <label>Who is your target audience?
-          <input id="req-audience" maxlength="120" placeholder="e.g. Local families and professionals">
-        </label>
-        <label>Main goal
-          <select id="req-goal">
-            <option>Get more enquiries</option><option>Sell products or services</option><option>Build trust and credibility</option><option>Launch a new idea</option><option>Automate a business task</option><option>Other</option>
-          </select>
-        </label>
-        <label>Estimated budget <span style="font-weight:400;color:#aaa">(optional)</span>
-          <select id="req-budget">
-            <option>Not decided yet</option><option>Under $100</option><option>$100–$300</option><option>$300–$700</option><option>$700–$1,500</option><option>$1,500+</option>
-          </select>
-        </label>
-        <label>Your name <span style="font-weight:400;color:#aaa">(optional)</span>
-          <input id="req-contact-name" maxlength="80" placeholder="How should we address you?">
-        </label>
-        <label class="full">Your contact details <span style="font-weight:400;color:#aaa">(optional — add an email or WhatsApp number)</span>
-          <input id="req-contact" maxlength="120" placeholder="Email address or WhatsApp number">
-        </label>
-        <label class="full">Tell us a little more
-          <textarea id="req-details" maxlength="1000" placeholder="What do you want to achieve? Any style, features, deadline, or examples you have in mind?"></textarea>
-        </label>
-      </div>
-      <div class="request-actions">
-        <button class="btn" type="submit" style="border:0;cursor:pointer;font:700 15px 'DM Sans'">Prepare my request ↗</button>
-      </div>
-    </form>
-    <div class="request-output" id="request-output" aria-live="polite"></div>
-    <div class="request-actions" id="request-output-actions" style="display:none">
-      <button class="request-secondary" type="button" id="request-copy">Copy request</button>
-      <button class="request-secondary" type="button" id="request-share">Share request</button>
-      <span id="request-status" style="align-self:center;color:#aaa;font-size:12px" aria-live="polite"></span>
-    </div>
-    <p class="request-disclaimer">Important: this GitHub Pages version does not send or store your request. Your details stay in this page on your device until you copy or share the prepared brief. ZYNTRA has not received it.</p>
-  </div>
-</section>
-
-<section class="vision" id="about">
-<div class="section">
-<div class="eyebrow">About ZYNTRA</div>
-<h2>Built for what's next.</h2>
-<p>ZYNTRA HUB is an evolving digital platform with a global mindset. Our mission is to bring people, ideas, and technology together to create useful services and new possibilities.</p>
-</div>
-</section>
-
+<div id="zyntra-intro" aria-label="ZYNTRA HUB cinematic introduction"><div style="text-align:center;padding:24px"><div class="intro-logo">ZYNTRA</div><div class="intro-line"></div><div class="intro-caption">A world of possibilities</div></div></div>
+<nav><div class="logo">ZYNTRA<span>.</span></div><div><a href="#vision">Vision</a><a href="#ecosystem">Ecosystem</a><a href="#studio">AI Studio</a><a href="#request">Request</a></div></nav>
+<header class="hero"><div class="hero-content"><div class="eyebrow">The Future Starts Here</div><h1>Ideas into <span>impact.</span></h1><p>An AI-powered digital ecosystem bringing innovative services, smart solutions, and technology together in one platform. Connecting people, businesses, and opportunities worldwide.</p><a class="btn" href="#request">Start a project ↗</a></div></header>
+<section class="vision" id="vision"><div class="section"><div class="eyebrow">Our Vision</div><h2>One ecosystem. Endless possibilities.</h2><p>We believe technology should create opportunities, simplify everyday life, and bring the world closer together. ZYNTRA HUB is building a connected digital future where ideas become meaningful solutions.</p></div></section>
+<section class="section" id="ecosystem"><div class="section-head"><div class="eyebrow">What We Build</div><h2>The ZYNTRA Ecosystem</h2><p>Four pillars. One connected vision.</p></div><div class="grid"><div class="card"><div class="symbol">✧</div><h3>AI & Automation</h3><p>Smarter tools and intelligent solutions designed to make work simpler.</p></div><div class="card"><div class="symbol">◇</div><h3>Digital Experiences</h3><p>Modern digital products and experiences built around people.</p></div><div class="card"><div class="symbol">↗</div><h3>Business Growth</h3><p>Connecting businesses with new opportunities and global markets.</p></div><div class="card"><div class="symbol">∞</div><h3>Future Labs</h3><p>Exploring bold ideas and emerging technologies for tomorrow.</p></div></div></section>
+<section class="section studio" id="studio"><div class="section-head"><div class="eyebrow">ZYNTRA AI STUDIO · FIRST TOOL</div><h2>Turn your idea into a plan.</h2><p>Create a practical starter brief for your business or project — free, right here.</p></div><div class="studio-wrap"><form class="studio-form" id="idea-form"><label>What are you building?<input id="idea-name" required maxlength="70" placeholder="e.g. A mobile coffee shop"></label><label>What type of project is it?<select id="idea-type"><option>Small business</option><option>Online store</option><option>Personal brand</option><option>Digital product</option><option>Community project</option><option>Other idea</option></select></label><label>Who do you want to reach?<input id="idea-audience" required maxlength="100" placeholder="e.g. Students and young professionals"></label><label>What is your main goal?<select id="idea-goal"><option>Get my first customers</option><option>Launch a website</option><option>Grow sales</option><option>Build an audience</option><option>Organize and validate my idea</option></select></label><label>Anything else we should know? <span style="color:#999;font-weight:400">(optional)</span><textarea id="idea-details" maxlength="500" placeholder="Your location, budget, skills, or special requirements..."></textarea></label><button class="btn" type="submit" style="border:0;cursor:pointer;font:700 15px 'DM Sans'">Generate my starter plan ↗</button></form><div class="studio-output" id="idea-output" aria-live="polite"></div><p class="studio-note">Free early-access tool. Your answers are processed in this page and are not sent to a server. This first version creates a structured starter brief; it does not call an AI model.</p></div></section>
+<section class="section request-section" id="request"><div class="section-head"><div class="eyebrow">LET'S BUILD SOMETHING</div><h2>Tell us about your project.</h2><p>Share the essentials. ZYNTRA will prepare a clear project brief and let you send it directly on WhatsApp.</p></div><div class="request-wrap"><form class="request-form" id="request-form"><div class="request-grid"><label>Project or business name<input id="req-name" maxlength="80" required placeholder="e.g. AYA Dental Clinic"></label><label>What do you need?<select id="req-type"><option>Business website</option><option>Online store</option><option>Landing page</option><option>Branding and digital identity</option><option>AI or automation solution</option><option>Other project</option></select></label><label>Who is your target audience?<input id="req-audience" maxlength="120" placeholder="e.g. Local families and professionals"></label><label>Main goal<select id="req-goal"><option>Get more enquiries</option><option>Sell products or services</option><option>Build trust and credibility</option><option>Launch a new idea</option><option>Automate a business task</option><option>Other</option></select></label><label>Estimated budget <span style="font-weight:400;color:#aaa">(optional)</span><select id="req-budget"><option>Not decided yet</option><option>Under $100</option><option>$100–$300</option><option>$300–$700</option><option>$700–$1,500</option><option>$1,500+</option></select></label><label>Your name <span style="font-weight:400;color:#aaa">(optional)</span><input id="req-contact-name" maxlength="80" placeholder="How should we address you?"></label><label class="full">Your contact details <span style="font-weight:400;color:#aaa">(optional — add an email or WhatsApp number)</span><input id="req-contact" maxlength="120" placeholder="Email address or WhatsApp number"></label><label class="full">Tell us a little more<textarea id="req-details" maxlength="1000" placeholder="What do you want to achieve? Any style, features, deadline, or examples you have in mind?"></textarea></label></div><div class="request-actions"><button class="btn" type="submit" style="border:0;cursor:pointer;font:700 15px 'DM Sans'">Prepare my request ↗</button></div></form><div class="request-output" id="request-output" aria-live="polite"></div><div class="request-actions" id="request-output-actions" style="display:none"><button class="request-secondary" type="button" id="request-copy">Copy request</button><button class="btn" type="button" id="request-whatsapp" style="border:0;cursor:pointer;font:700 14px 'DM Sans'">Send via WhatsApp ↗</button><button class="request-secondary" type="button" id="request-share">Share request</button><span id="request-status" style="align-self:center;color:#aaa;font-size:12px" aria-live="polite"></span></div><p class="request-disclaimer">When you tap “Send via WhatsApp”, WhatsApp opens with your project brief ready. Review it and tap Send there. ZYNTRA receives nothing until you send the message. Your request is not stored on this website.</p></div></section>
+<section class="vision" id="about"><div class="section"><div class="eyebrow">About ZYNTRA</div><h2>Built for what's next.</h2><p>ZYNTRA HUB is an evolving digital platform with a global mindset. Our mission is to bring people, ideas, and technology together to create useful services and new possibilities.</p></div></section>
 <footer>© <span id="year"></span> <strong>ZYNTRA HUB</strong>. All rights reserved.</footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<section id="zyntra-token" style="padding:70px 22px;text-align:center;background:#101018;color:white;font-family:Arial,sans-serif">
-  <p style="color:#a98aff;letter-spacing:3px">THE FUTURE OF ZYNTRA</p>
-  <h2 style="font-size:36px">ZYNTRA TOKEN</h2>
-  <p style="color:#aaa;max-width:600px;margin:20px auto">
-    A digital token concept designed to support the future ZYNTRA ecosystem.
-  </p>
-  <div style="max-width:650px;margin:30px auto;padding:25px;border:1px solid #9b6cff;border-radius:15px">
-    <h3>Currently in Development</h3>
-    <p style="color:#aaa;margin-top:12px">
-      We are researching blockchain technology, token utility, transparency and security.
-    </p>
-    <p style="margin-top:20px;color:#b99aff;font-weight:bold">
-      No public sale. No token issued yet.
-    </p>
-  </div>
-  <p style="color:#888;font-size:12px;max-width:600px;margin:auto">
-    ZYNTRA TOKEN is a project concept, not an investment offer. No price, market value or profit is promised. Never send funds to anyone claiming to sell this token.
-  </p>
-</section>
+<section id="zyntra-token" style="padding:70px 22px;text-align:center;background:#101018;color:white;font-family:Arial,sans-serif"><p style="color:#a98aff;letter-spacing:3px">THE FUTURE OF ZYNTRA</p><h2 style="font-size:36px">ZYNTRA TOKEN</h2><p style="color:#aaa;max-width:600px;margin:20px auto">A digital token concept designed to support the future ZYNTRA ecosystem.</p><div style="max-width:650px;margin:30px auto;padding:25px;border:1px solid #9b6cff;border-radius:15px"><h3>Currently in Development</h3><p style="color:#aaa;margin-top:12px">We are researching blockchain technology, token utility, transparency and security.</p><p style="margin-top:20px;color:#b99aff;font-weight:bold">No public sale. No token issued yet.</p></div><p style="color:#888;font-size:12px;max-width:600px;margin:auto">ZYNTRA TOKEN is a project concept, not an investment offer. No price, market value or profit is promised. Never send funds to anyone claiming to sell this token.</p></section>
 <script>
-(function(){
- const intro=document.getElementById('zyntra-intro');
- if(!intro)return;
- const dismiss=()=>intro.classList.add('is-hidden');
- window.setTimeout(dismiss,2300);
- intro.addEventListener('click',dismiss);
-})();
+(function(){const intro=document.getElementById('zyntra-intro');if(!intro)return;const dismiss=()=>intro.classList.add('is-hidden');window.setTimeout(dismiss,2300);intro.addEventListener('click',dismiss);})();
+(function(){const form=document.getElementById('idea-form');if(!form)return;form.addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('idea-name').value.trim(),type=document.getElementById('idea-type').value,audience=document.getElementById('idea-audience').value.trim(),goal=document.getElementById('idea-goal').value,details=document.getElementById('idea-details').value.trim();const text='ZYNTRA HUB — STARTER PROJECT BRIEF\n\nPROJECT: '+name+'\nTYPE: '+type+'\nTARGET AUDIENCE: '+audience+'\nMAIN GOAL: '+goal+'\n'+(details?'NOTES: '+details+'\n':'')+'\nYOUR FIRST 5 STEPS\n1. Describe the problem this project solves in one clear sentence.\n2. Speak with 5 people in your target audience and write down their biggest needs.\n3. Create one simple offer or prototype that addresses the strongest need.\n4. Share it with a small test audience and ask for specific feedback.\n5. Track responses and improve the offer before spending money.\n\nKEY QUESTIONS\n• What makes this idea meaningfully different?\n• What is the smallest version you can test for free?\n• How will you know people genuinely want it?\n\nNEXT MILESTONE\nGet feedback from 5 potential users before investing in tools, inventory, or advertising.\n\nGenerated by ZYNTRA HUB AI Studio — early-access planning template.';const out=document.getElementById('idea-output');out.textContent=text;out.classList.add('show');out.scrollIntoView({behavior:'smooth',block:'nearest'});});})();
+(function(){const form=document.getElementById('request-form');if(!form)return;let prepared='';const val=id=>document.getElementById(id).value.trim();form.addEventListener('submit',function(e){e.preventDefault();prepared=['ZYNTRA HUB — PROJECT REQUEST','','PROJECT: '+val('req-name'),'SERVICE: '+val('req-type'),'TARGET AUDIENCE: '+(val('req-audience')||'Not specified'),'MAIN GOAL: '+val('req-goal'),'ESTIMATED BUDGET: '+val('req-budget'),'CONTACT NAME: '+(val('req-contact-name')||'Not provided'),'CONTACT DETAILS: '+(val('req-contact')||'Not provided'),'PROJECT DETAILS: '+(val('req-details')||'Not provided'),'','Prepared with the ZYNTRA HUB project request form.'].join('\n');const out=document.getElementById('request-output');out.textContent=prepared;out.classList.add('show');document.getElementById('request-output-actions').style.display='flex';document.getElementById('request-status').textContent='Your brief is ready. Choose Send via WhatsApp to message ZYNTRA.';out.scrollIntoView({behavior:'smooth',block:'nearest'});});document.getElementById('request-copy').addEventListener('click',async function(){const status=document.getElementById('request-status');try{await navigator.clipboard.writeText(prepared);status.textContent='Copied. Paste it anywhere you need.';}catch(e){status.textContent='Copy unavailable. Select the brief above and copy it manually.';}});document.getElementById('request-whatsapp').addEventListener('click',function(){if(!prepared)return;const url='https://wa.me/2250712267724?text='+encodeURIComponent(prepared);window.open(url,'_blank','noopener,noreferrer');document.getElementById('request-status').textContent='WhatsApp opened. Review the message and tap Send.';});document.getElementById('request-share').addEventListener('click',async function(){const status=document.getElementById('request-status');if(navigator.share){try{await navigator.share({title:'ZYNTRA HUB — Project Request',text:prepared});status.textContent='Share sheet opened.';}catch(e){if(e.name!=='AbortError')status.textContent='Sharing was not completed. You can copy the brief instead.';}}else{status.textContent='Sharing is not supported here. Use Copy request instead.';}});})();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-
-<script>
-(function(){
- const form=document.getElementById('idea-form');
- if(!form)return;
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  const name=document.getElementById('idea-name').value.trim();
-  const type=document.getElementById('idea-type').value;
-  const audience=document.getElementById('idea-audience').value.trim();
-  const goal=document.getElementById('idea-goal').value;
-  const details=document.getElementById('idea-details').value.trim();
-  const text=
-'ZYNTRA HUB — STARTER PROJECT BRIEF\\n\\n'+
-'PROJECT: '+name+'\\nTYPE: '+type+'\\nTARGET AUDIENCE: '+audience+'\\nMAIN GOAL: '+goal+'\\n'+
-(details?'NOTES: '+details+'\\n':'')+
-'\\nYOUR FIRST 5 STEPS\\n'+
-'1. Describe the problem this project solves in one clear sentence.\\n'+
-'2. Speak with 5 people in your target audience and write down their biggest needs.\\n'+
-'3. Create one simple offer or prototype that addresses the strongest need.\\n'+
-'4. Share it with a small test audience and ask for specific feedback.\\n'+
-'5. Track responses and improve the offer before spending money.\\n\\n'+
-'KEY QUESTIONS\\n• What makes this idea meaningfully different?\\n• What is the smallest version you can test for free?\\n• How will you know people genuinely want it?\\n\\n'+
-'NEXT MILESTONE\\nGet feedback from 5 potential users before investing in tools, inventory, or advertising.\\n\\n'+
-'Generated by ZYNTRA HUB AI Studio — early-access planning template.';
-  const out=document.getElementById('idea-output');
-  out.textContent=text;
-  out.classList.add('show');
-  out.scrollIntoView({behavior:'smooth',block:'nearest'});
- });
-})();
-</script>
-
-
-<script>
-(function(){
- const form=document.getElementById('idea-form');
- if(!form)return;
- form.addEventListener('submit',function(){
-  setTimeout(function(){
-   const out=document.getElementById('idea-output');
-   if(!out)return;
-   const type=document.getElementById('idea-type').value;
-   const goal=document.getElementById('idea-goal').value;
-   const tips={
-    'Small business':'Test one simple offer with a small group of local customers before expanding.',
-    'Online store':'Start with a focused collection, clear product details, and a simple order process.',
-    'Personal brand':'Choose three topics you can speak about consistently and share useful examples of your work.',
-    'Digital product':'Define one clear outcome, then build the smallest useful version people can test.',
-    'Community project':'Find five people who share the need and agree on one achievable first activity.',
-    'Other idea':'Break the idea into one small experiment you can complete and test quickly.'
-   };
-   const goals={
-    'Get my first customers':'Show one clear offer to 10 relevant people and record who asks for details.',
-    'Launch a website':'Prepare your main message, offer, trust signals, and one clear contact action.',
-    'Grow sales':'Find where enquiries come from and test one improvement to your offer.',
-    'Build an audience':'Publish helpful content for one defined audience consistently and invite replies.',
-    'Organize and validate my idea':'List your assumptions, interview five potential users, and test the riskiest assumption first.'
-   };
-   const base=out.textContent;
-   const plan=base+'\n\nRECOMMENDATION FOR '+type.toUpperCase()+'\n'+(tips[type]||tips['Other idea'])+'\n\nFOCUS FOR YOUR GOAL\n'+(goals[goal]||goals['Organize and validate my idea']);
-   out.textContent=plan;
-   const actions=document.createElement('div');
-   actions.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px';
-   const button=document.createElement('button');
-   button.type='button';button.textContent='Copy my plan';
-   button.style.cssText='background:transparent;border:1px solid #9b6cff;color:#d9c7ff;border-radius:8px;padding:10px 16px;font:600 13px DM Sans;cursor:pointer';
-   const status=document.createElement('span');
-   status.style.cssText='font-size:12px;color:#aaa';
-   status.setAttribute('aria-live','polite');
-   button.addEventListener('click',async function(){
-    try{await navigator.clipboard.writeText(plan);status.textContent='Copied! Paste it into Notes or a message.';}
-    catch(e){status.textContent='Select the plan text and copy it manually.';}
-   });
-   actions.append(button,status);
-   out.append(actions);
-  },0);
- });
-})();
-</script>
-
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-}
-</script>
-
-<script>
-(function(){
- const form=document.getElementById('request-form');
- if(!form)return;
- let prepared='';
- const val=id=>document.getElementById(id).value.trim();
- form.addEventListener('submit',function(e){
-  e.preventDefault();
-  prepared=[
-   'ZYNTRA HUB — PROJECT REQUEST','',
-   'PROJECT: '+val('req-name'),
-   'SERVICE: '+val('req-type'),
-   'TARGET AUDIENCE: '+(val('req-audience')||'Not specified'),
-   'MAIN GOAL: '+val('req-goal'),
-   'ESTIMATED BUDGET: '+val('req-budget'),
-   'CONTACT NAME: '+(val('req-contact-name')||'Not provided'),
-   'CONTACT DETAILS: '+(val('req-contact')||'Not provided'),
-   'PROJECT DETAILS: '+(val('req-details')||'Not provided'),
-   '',
-   'Prepared with the ZYNTRA HUB project request form.',
-   'Note: This brief has not been sent to ZYNTRA.'
-  ].join('\n');
-  const out=document.getElementById('request-output');
-  out.textContent=prepared;
-  out.classList.add('show');
-  document.getElementById('request-output-actions').style.display='flex';
-  document.getElementById('request-status').textContent='Your brief is ready. It has not been sent.';
-  out.scrollIntoView({behavior:'smooth',block:'nearest'});
- });
- document.getElementById('request-copy').addEventListener('click',async function(){
-  const status=document.getElementById('request-status');
-  try{await navigator.clipboard.writeText(prepared);status.textContent='Copied. Paste it into an email or message.';}
-  catch(e){status.textContent='Copy is unavailable here. Select the brief above and copy it manually.';}
- });
- document.getElementById('request-share').addEventListener('click',async function(){
-  const status=document.getElementById('request-status');
-  if(navigator.share){
-   try{await navigator.share({title:'ZYNTRA HUB — Project Request',text:prepared});status.textContent='Share sheet opened.';}
-   catch(e){if(e.name!=='AbortError')status.textContent='Sharing was not completed. You can copy the brief instead.';}
-  }else{status.textContent='Sharing is not supported on this browser. Use Copy request instead.';}
- });
-})();
-</script>
-
 </body>
 </html>

@@ -22,6 +22,46 @@ footer{background:var(--deep);color:#c4cbbf;padding:28px 0}.foot{display:flex;ju
 @media(max-width:850px){.wrap{width:calc(100% - 42px)}.links{display:none}.hero{grid-template-columns:1fr;gap:15px;padding-top:40px}.hero h1{font-size:76px}.visual{height:500px}.manifesto-grid,.experience-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.manifesto{padding:80px 0}.manifesto-side{padding:0}.experience-photo{height:420px;margin-right:22px}.contact{padding:80px 0}.service:nth-child(n){grid-column:span 6}.team-grid{gap:12px}.person-photo{height:280px}}
 @media(max-width:560px){.wrap{width:calc(100% - 34px)}header{height:70px}.hero{padding:35px 0 55px;min-height:0}.hero h1{font-size:60px;margin:22px 0}.hero-copy>p{font-size:13px}.hero-meta{margin-top:40px;gap:18px}.hero-meta b{font-size:20px}.visual{height:390px}.visual-main{right:35px;bottom:32px}.visual-small{width:145px;height:180px;border-width:6px}.round-stamp{width:82px;height:82px;font-size:7px}.round-stamp b{font-size:20px}.visual-tag{font-size:21px;left:18px;bottom:55px}.marquee div{justify-content:flex-start;padding-left:20px;font-size:17px}.manifesto{padding:70px 0}.manifesto-grid{gap:25px}.manifesto h2{font-size:43px}.services,.team{padding:75px 0}.section-top{display:block}.section-top p{margin-top:18px}.service-grid{gap:10px}.service:nth-child(n){grid-column:span 12;min-height:235px}.service-content{min-height:185px}.service h3{font-size:28px}.experience{padding:70px 0}.experience-photo{height:350px}.photo-note{right:-12px}.experience h2{font-size:48px}.team-grid{grid-template-columns:1fr;gap:28px}.person-photo{height:370px}.quote{padding:75px 0}.contact{padding:75px 0}.contact-grid{gap:28px}.form{padding:24px 20px}.foot{display:block}.foot span{display:block;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+/* Motion layer — subtle, premium and touch-friendly */
+:root{--motion-ease:cubic-bezier(.22,.8,.22,1)}
+body:before{content:"";position:fixed;z-index:100;left:0;top:0;width:100%;height:3px;background:var(--lime);transform:scaleX(var(--page-progress,0));transform-origin:left;pointer-events:none}
+.hero-copy .kicker{animation:riseIn .8s .1s both var(--motion-ease)}
+.hero h1{animation:riseIn 1s .2s both var(--motion-ease)}
+.hero-copy>p{animation:riseIn .9s .38s both var(--motion-ease)}
+.hero-actions{animation:riseIn .9s .5s both var(--motion-ease)}
+.hero-meta{animation:riseIn .9s .65s both var(--motion-ease)}
+.visual-main{animation:heroReveal 1.25s .12s both var(--motion-ease)}
+.visual-main img{animation:slowZoom 15s ease-in-out infinite alternate}
+.visual-small{animation:floatCard 6s ease-in-out infinite}
+.round-stamp{animation:stampIn 1s .8s both var(--motion-ease),stampFloat 7s 1.8s ease-in-out infinite}
+.marquee div{width:max-content;justify-content:flex-start;animation:marqueeMove 28s linear infinite}
+.marquee:hover div{animation-play-state:paused}
+.service-image{transform:scale(1.06);transition:transform 1s var(--motion-ease),opacity .6s}
+.service:hover .service-image{transform:scale(1.14)}
+.service .arrow{display:inline-block;transition:transform .3s var(--motion-ease)}
+.service:hover .arrow{transform:translate(7px,-5px)}
+.pill span{display:inline-block;transition:transform .3s var(--motion-ease)}
+.pill:hover span{transform:translate(4px,-3px)}
+.photo-note{animation:floatCard 5s ease-in-out infinite}
+.person-photo{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--motion-ease)}
+.person.visible .person-photo{clip-path:inset(0 0 0 0)}
+.person-photo img{transform:scale(1.12);transition:transform 1.4s var(--motion-ease),filter .5s}
+.person.visible .person-photo img{transform:scale(1)}
+.quote blockquote{transition:letter-spacing 1s var(--motion-ease)}
+.quote:hover blockquote{letter-spacing:.005em}
+.reveal{opacity:0;transform:translateY(42px) scale(.985);filter:blur(5px);transition:opacity .9s var(--motion-ease),transform .9s var(--motion-ease),filter .9s var(--motion-ease)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.service.reveal:nth-child(2){transition-delay:.08s}.service.reveal:nth-child(3){transition-delay:.16s}.service.reveal:nth-child(4){transition-delay:.24s}.service.reveal:nth-child(5){transition-delay:.32s}.service.reveal:nth-child(6){transition-delay:.4s}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroReveal{from{opacity:0;clip-path:inset(12% 0 0 0);transform:translateY(24px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes stampIn{from{opacity:0;transform:rotate(-35deg) scale(.5)}to{opacity:1;transform:rotate(10deg) scale(1)}}
+@keyframes stampFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:5deg}}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:560px){.visual-main img{animation-duration:20s}.round-stamp{animation:stampFloat 7s ease-in-out infinite}.marquee div{animation-duration:34s}.reveal{transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.hero-copy .kicker,.hero h1,.hero-copy>p,.hero-actions,.hero-meta,.visual-main,.visual-main img,.visual-small,.round-stamp,.marquee div,.photo-note{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.person-photo{clip-path:none;transition:none}body:before{display:none}}
 </style>
 </head>
 <body>
@@ -49,7 +89,10 @@ footer{background:var(--deep);color:#c4cbbf;padding:28px 0}.foot{display:flex;ju
 <section class="contact" id="contact"><div class="wrap contact-grid"><div class="contact-copy"><div class="tiny-label">05 — Start here</div><h2>Your next chapter<br>starts with a smile.</h2><p>Have a question or want to request a visit? Leave a note and take the first step towards a more thoughtful dental experience.</p><div class="contact-lines"><span>✳ Beirut, Lebanon · Sample location</span><span>✳ +961 XX XXX XXX · Demo contact</span><span>✳ hello@aya.example · Demo email</span></div></div><form class="form" id="appointment"><h3>Let's start a conversation.</h3><div class="field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Full name"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div><div class="field"><label for="service">I'm interested in</label><select id="service" name="service"><option>Everyday dentistry</option><option>Restorative care</option><option>Cosmetic dentistry</option><option>Alignment options</option><option>Children's dentistry</option><option>Other enquiry</option></select></div><div class="field"><label for="message">A note for our team</label><textarea id="message" name="message" rows="2" placeholder="How can we help?"></textarea></div><button class="pill" type="submit">Send a demo enquiry <span>↗</span></button><div class="status" id="status" role="status"></div><div class="form-note">Concept form only — no personal information is sent or stored.</div></form></div></section>
 </main><footer><div class="wrap foot"><strong>AYA</strong><span>© 2027 AYA Dental Atelier · Independent concept by ZYNTRA HUB</span><span>Sample team and contact details — replace before real-world use.</span></div></footer>
 <script>
+
+let scrollTick=false;
+window.addEventListener('scroll',()=>{if(!scrollTick){window.requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-window.innerHeight;document.documentElement.style.setProperty('--page-progress',max>0?(window.scrollY/max):0);scrollTick=false;});scrollTick=true;}},{passive:true});
 const form=document.getElementById('appointment');form.addEventListener('submit',e=>{e.preventDefault();document.getElementById('status').textContent='Thank you — this is a demo. No message has been sent.';form.reset();});
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body></html>
